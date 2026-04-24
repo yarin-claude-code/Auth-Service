@@ -1,0 +1,39 @@
+version: "3.8"
+
+services:
+  postgres:
+    restart: always
+    networks:
+      - auth-app
+    image: postgres:latest
+    container_name: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: "Auth"
+      POSTGRES_USER: "postgres"
+      POSTGRES_PASSWORD: "Yarind250"
+
+  backend:
+    image: "auth-service"
+    depends_on:
+      - postgres
+    networks:
+      - auth-app
+    container_name: "AuthService"
+    ports:
+      - "3000:3000"
+    environment:
+      POSTGRES_HOST: "postgres"
+      POSTGRES_DATABASE: "Auth"
+      POSTGRES_DIALECT: "postgres"
+      POSTGRES_USERNAME: "postgres"
+      POSTGRES_PASSWORD: "Yarind250"
+
+volumes:
+  postgres_data:
+
+networks:
+  auth-app:
